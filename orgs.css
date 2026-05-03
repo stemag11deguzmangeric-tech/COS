@@ -1,0 +1,339 @@
+
+        
+        /* remove this */
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Root node */
+        .root {
+            position: relative;
+            background-color: #3498db;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            margin-bottom: 60px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .root:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* Level 1 - Parent nodes */
+        .parent-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .parent-container::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            height: 38px;
+            width: 3px;
+            background-color: #8e9aaf;
+            border-radius: 3px;
+            transform: translateX(-50%);
+        }
+        
+        .parent-nodes {
+            display: flex;
+            gap: 150px;
+            position: relative;
+        }
+        
+        .parent-nodes::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 18%;
+            width: 64%;
+            height: 3px;
+            background-color: #8e9aaf;
+            border-radius: 3px;
+            transform: translateY(-50%);
+        }
+        
+        .parent {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        
+        .parent::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            height: 25px;
+            width: 3px;
+            background-color: #8e9aaf;
+            border-radius: 3px;
+            transform: translateX(-50%);
+        }
+        
+        .parent-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            z-index: 2;
+            transition: all 0.3s ease;
+            border: 2px solid green;
+        }
+        
+        .parent-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .parent-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid green;
+        }
+        
+        
+        /* Level 3 - Lists for each child */
+        .child-lists {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        /* Add a connector from Parent Node 2 to the child lists */
+
+        
+        .list-section {
+            width: 400px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-top: 5px solid #2ecc71;
+        }
+        
+        .list-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .list-title {
+            color: #2a2a2a;
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .list-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #f5f5f5;
+            transition: all 0.2s ease;
+        }
+        
+        .list-item:hover {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+        
+        .list-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-right: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .list-item:hover .item-image {
+            transform: scale(1.05);
+        }
+        
+        .item-text {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2a2a2a;
+            font-size: 16px;
+        }
+        
+        .item-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+
+        /* Nav bar dropdown*/
+
+.dropdown-content {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, .3), rgba(0, 0, 0, 0.2));
+    position: absolute;
+    top: 13%;
+    left: 75vh;
+    background-color: rgba(0, 0, 0, 0.0); /* Lower opacity */
+    border-radius: 25px;
+    min-width: 10%;
+    padding: 10px 0;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-content a {
+    padding: 10px 20px;
+    color: rgba(255, 255, 255, 1); /* Keep dropdown text 100% opaque */
+    transition: 
+        background-color 0.3s ease,
+        transform 0.2s ease;
+        border-radius: 20px;
+  }
+
+  .dropdown-content a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translatey(-5px);
+    border-radius: 20px;
+  }
+
+  .oinfocont {
+    width: 100%; /* Adjust as needed for the desired proportion */
+    display: center;
+    padding: 20px;
+    opacity: 1;
+}
+
+.org-section {
+    width: 100%;
+    height: 310%;               
+    background-image: url('Assets/images/urs-giants2.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    margin: 0 auto;
+    align-items: center;
+    border-radius: 100px 100px 0 0;
+    object-fit: contain;
+    /* background-color: rgba(250,235,215);  */
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* Keep centering the combined content */
+    align-items: flex-start;
+    gap: 20px; /* Space between the contact info and the form */
+    padding: 50px;
+    font-family: Poppins;
+}
+
+.org-section h2 {
+    
+    font-family: Poppins;
+    font-weight: 700;
+    font-size: 56px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .list-section {
+        height: fit-content;
+    }
+    .org-section {
+        height: 5700px;
+        margin: 10px;
+    }
+    .parent-nodes {
+        gap: 20px;
+    }
+    .parent-nodes::before {
+        content: '';
+        position: absolute;
+        top: -10%;
+        left: 24%;
+        width: 52%;
+        height: 3px;
+        background-color: #8e9aaf;
+        border-radius: 3px;
+        transform: translateY(-50%);
+    }
+    .dropdown-content {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, .3), rgba(0, 0, 0, 0.2));
+        position: absolute;
+        top: 13%;
+        left: -30vh;
+        background-color: rgba(0, 0, 0, 0.0); /* Lower opacity */
+        border-radius: 25px;
+        min-width: 10%;
+        padding: 10px 0;
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+}
